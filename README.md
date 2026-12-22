@@ -1,29 +1,21 @@
 # Brand
 
-Personal brand hub for Jennifer Quay Minnich. Single source of truth for resume, cover letters, LinkedIn content, website copy, and brand messaging.
+Personal brand hub for Jennifer Quay Minnich. It serves [www.quay-cncpts.com](https://www.quay-cncpts.com) and holds the brand identity and LinkedIn copy.
 
 ## Structure
 
-```
-resume/           Resume source (Markdown) + LaTeX and DOCX generators
-cover-letters/    Tailored cover letters
-linkedin/         LinkedIn profile and post drafts
-website/          Website copy for quay-cncpts.com
-messaging/        Brand positioning and talking points
-.claude/          Brand voice guidelines
+```text
+index.html, favicon.svg, CNAME   Live site, served by GitHub Pages from the repo root
+brand-assets/                    Logo and favicon SVG masters, design pages, build-assets.py
+linkedin/                        LinkedIn profile copy and banner
 ```
 
-## Resume Workflow
+Do not move or delete `CNAME`; see [CNAME.README.md](CNAME.README.md). After cloning, run `git config core.hooksPath .githooks` to turn on the guard hook.
 
-The resume source of truth is `resume/resume-source.md`. Generate both output formats:
+## Brand assets
 
-```bash
-cd resume
-python md_to_latex_resume.py   # -> jennifer.tex
-python md_to_docx_resume.py    # -> jennifer.docx
-pdflatex jennifer.tex          # -> jennifer.pdf
-```
+`python brand-assets/build-assets.py` renders the SVG masters to PNG and ICO in `brand-assets/exports/`.
 
-## Brand Voice
+## Brand voice
 
-All content follows `.claude/brand-voice-guidelines.md`. Key rules: lead with outcomes, use strong active verbs, name specific tools and frameworks, no filler.
+All copy follows the brand voice guidelines in `.claude/`: lead with outcomes, use strong active verbs, name specific tools, no filler.

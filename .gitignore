@@ -1,44 +1,30 @@
-# LaTeX build artifacts
-*.aux
-*.log
-*.out
-*.synctex.gz
+# --- Private: local only, never committed -----------------------------------
+
+# Job search: resume/CV/cover-letter design + content masters, archives,
+# cover letters, applications, interview prep, role description, proposals.
+# Contains contact info and comp/negotiation content.
+career/
+
+# Project source notes (includes internal system names -- see disclosure rules)
+ip/
+
+# Claude Code config, agents, brand voice guidelines
+.claude
+
+# LinkedIn profile photo
+linkedin/quay-profile.png
+
+# --- Generated --------------------------------------------------------------
+
+# PNG/ICO rasterized by brand-assets/build-assets.py
+brand-assets/exports/
 
 # Python
 __pycache__/
 *.pyc
 
-# OS files
+# --- OS / secrets -----------------------------------------------------------
 .DS_Store
 Thumbs.db
-
-# Sensitive files
 *.env
 credentials.*
-
-# Claude settings
-.claude
-
-# Site plan (outdated)
-docs/site-plan.md
-
-# assets
-assets
-docs/quay-logo-old.png
-linkedin/quay-profile.png
-
-# ip
-ip
-
-# interview prep (private strategy notes)
-interview-prep
-
-# personal resume exports
-JMQ_healthcare_posture.pdf
-
-# resume (Brass Sysbar design, content master, PDFs, cover-letter exports, and the
-# retired Hairline Pilot design under resume/_hairline-pilot-retired/ -- all local)
-resume/
-
-# cover letters (personal job-search content; contains contact info)
-cover-letters

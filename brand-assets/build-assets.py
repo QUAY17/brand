@@ -1,8 +1,8 @@
 """Rasterize the QUAY brand SVGs into shipping image assets.
 
-Reads the four canonical vector files in brand-assets/ (logo-dark, logo-light,
-favicon-dark, favicon-light) and renders them to transparent PNGs and a
-multi-size favicon.ico in the repo-root assets/ directory. SVG rasterization
+Reads favicon-dark.svg and favicon-light.svg in brand-assets/ (plus
+logo-dark.svg / logo-light.svg when present) and renders them to transparent
+PNGs and a multi-size favicon.ico in brand-assets/exports/ (gitignored). SVG rasterization
 runs through headless Chrome so gradients, the blur glow, and the Syne wordmark
 (loaded from Google Fonts) render exactly as designed; Pillow downscales the
 masters and assembles the .ico.
@@ -28,7 +28,7 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "brand-assets"
-OUT = REPO / "assets"
+OUT = SRC / "exports"
 
 CHROME_CANDIDATES = [
     os.environ.get("CHROME", ""),
@@ -92,8 +92,12 @@ def main() -> None:
     chrome = find_chrome()
     OUT.mkdir(exist_ok=True)
 
+    # Logo wordmark SVGs are optional: build the favicon set without them.
+    logos = [v for v in ("dark", "light") if (SRC / f"logo-{v}.svg").is_file()]
+
     # Keep the vector sources alongside the rasters for a self-contained web bundle.
-    for name in ("favicon-dark.svg", "favicon-light.svg", "logo-dark.svg", "logo-light.svg"):
+    names = ["favicon-dark.svg", "favicon-light.svg"] + [f"logo-{v}.svg" for v in logos]
+    for name in names:
         shutil.copyfile(SRC / name, OUT / f"quay-{name}")
     # The site <head> link and the designer's default both expect the dark mark here.
     shutil.copyfile(SRC / "favicon-dark.svg", OUT / "quay-favicon.svg")
@@ -114,7 +118,9 @@ def main() -> None:
     dark512.save(OUT / "favicon.ico", sizes=[(s, s) for s in ICO_SIZES])
 
     # Logo wordmark lockups (232x72 viewBox -> 4x master), plus a half-size.
-    for variant in ("dark", "light"):
+    if not logos:
+        print("Skipped logo wordmark: no logo-dark.svg / logo-light.svg in brand-assets/.")
+    for variant in logos:
         master = OUT / f"quay-logo-{variant}.png"
         render_png(chrome, SRC / f"logo-{variant}.svg", master, 928, 288)
         Image.open(master).convert("RGBA").resize((464, 144), Image.LANCZOS).save(

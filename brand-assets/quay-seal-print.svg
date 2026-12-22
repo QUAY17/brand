@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Quay Concepts mark">
+  <!-- Print/light-background variant of the power-button Q. Flat brass (#957433) to sit inside the
+       Brass Sysbar palette. No gradient, no glow filter, no dark tile - those render muddy or
+       rasterize badly in print PDFs at seal size. Intended size: 14-18mm. Drop the frame rect if a
+       floating glyph reads better in position. -->
+  <defs>
+    <mask id="notch">
+      <rect width="64" height="64" fill="white"></rect>
+      <rect x="25.5" y="42" width="13" height="22" fill="black"></rect>
+    </mask>
+  </defs>
+
+  <!-- stamp boundary: hairline, keeps it reading as a chop rather than a floating logo -->
+  <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#957433" stroke-width="1.4" opacity="0.75"></rect>
+
+  <!-- indicator dot, the one asymmetric detail that makes it feel struck rather than placed -->
+  <circle cx="11.5" cy="11.5" r="1.7" fill="#957433"></circle>
+
+  <!-- the Q / power glyph: broken ring + stem -->
+  <g fill="none" stroke="#957433" stroke-width="5" stroke-linecap="butt">
+    <circle cx="32" cy="29" r="18" mask="url(#notch)"></circle>
+    <line x1="32" y1="29" x2="32" y2="55"></line>
+  </g>
+</svg>

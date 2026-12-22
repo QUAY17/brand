@@ -9,6 +9,26 @@ Before any content work, **read the `.claude/` directory and apply what's there*
 
 Do not generate or edit resume / LinkedIn / cover-letter / README / web copy without loading these first.
 
+## Repo Layout
+
+```text
+index.html  favicon.svg  CNAME     Live site (GitHub Pages serves the repo root) -- never move
+brand-assets/                      Logo + favicon SVG masters, design pages, build-assets.py
+  exports/                         Generated PNG/ICO (gitignored)
+linkedin/                          LinkedIn profile copy and banner
+career/                            PRIVATE, gitignored -- job search
+  resume/                          Resume, CV, cover-letter design sources + content masters
+    _archive/                      Dated PDFs, retired designs, long-form source
+  cover-letters/                   Tailored letters and templates
+  applications/<company-role>/     One folder per application package
+  interview-prep/                  Interview notes
+  role-description/                Lead AI/ML Engineer role description + JD
+  proposals/                       Proposal staffing volumes
+ip/                                PRIVATE, gitignored -- project source notes
+```
+
+Rule: anything personal (contact info, comp, internal system names) goes under `career/` or `ip/`. Everything else is public in git.
+
 ## Brand Voice
 
 This project follows the brand voice guidelines in `.claude/brand-voice-guidelines.md`. All content generation -- README files, documentation, commit messages, PR descriptions, comments, and any user-facing text -- must follow those guidelines.
@@ -26,25 +46,26 @@ Key rules:
 - **Dense tool lists belong in the resume's Technical Proficiency section only**, never stacked inside prose bullets or the summary.
 - **Apply the Jargon Test before writing any bullet:** could a non-technical hiring manager understand what was done and why it mattered? If it only parses for someone who already knows the work, rewrite it in plain language.
 - **Understated register.** Secure confidence, not self-promotion -- let the work speak. No marketing adjectives ("innovative", "cutting-edge", "robust"/"scalable" without evidence), no filler endings ("enabling executive-level decision-making").
-- When in doubt, prefer the register in the content master `resume/JENNIFER_QUAY_MINNICH_fin.md` -- that is the calibrated target.
+- When in doubt, prefer the register in the content master `career/resume/JENNIFER_QUAY_MINNICH_fin.md` -- that is the calibrated target.
 
 ## Project Disclosure
 
 Some projects have restricted disclosure levels. Before writing about any project publicly (README, LinkedIn, blog), check the **Project Disclosure Rules** table in the brand voice guidelines. Key restrictions:
-- TRM Backend: HIGH-LEVEL ONLY. Can reference DHS/USCIS and architecture patterns. Cannot name internal systems (CARES, Mobius) or per-vendor cost breakdowns. $9M+ aggregate savings is approved.
+- TRM Backend: HIGH-LEVEL ONLY. Can reference DHS/USCIS and architecture patterns. Cannot name internal systems (CARES, Mobius) or per-vendor cost breakdowns. $12M aggregate savings (20% of software portfolio costs) is approved; it replaced the earlier $9M+ figure on 2026-11-04.
 - SRM Paper: Use "co-authored" for authorship. Do not specify author position.
 
 ## Resume Workflow
 
-The resume + cover letter are the **"Brass Sysbar" design** (Syne / Manrope / JetBrains Mono; brass + pilot-cyan). The design lives in the bound Claude Design project (reached via the `DesignSync` MCP, which only authorizes in Claude Code Web -- not a local VSCode session) and is exported into `resume/` (gitignored, local only):
+The resume + cover letter are the **"Brass Sysbar" design** (Syne / Manrope / JetBrains Mono; brass + pilot-cyan). The design lives in the bound Claude Design project (reached via the `DesignSync` MCP, which only authorizes in Claude Code Web -- not a local VSCode session) and is exported into `career/resume/` (gitignored, local only):
 
-- `resume/Resume - Brass Sysbar.dc.html` and `resume/Cover Letter - Brass Sysbar.dc.html` -- Design-Component sources; they need `resume/support.js` to render.
-- Self-contained bundled `.html` exports (fonts embedded) for sending / printing.
-- **`resume/JENNIFER_QUAY_MINNICH_fin.md`** -- the editable **content master** and source of record for the 3-page general resume. Edit content here.
+- `career/resume/Resume - Brass Sysbar.dc.html` and `career/resume/Cover Letter - Brass Sysbar.dc.html` -- Design-Component sources; they need `career/resume/support.js` to render.
+- Self-contained bundled `.html` exports (fonts embedded) for sending / printing. Superseded exports and dated PDFs live in `career/resume/_archive/`.
+- **`career/resume/JENNIFER_QUAY_MINNICH_fin.md`** -- the editable **content master** and source of record for the 3-page general resume, which carries only the highest-impact projects. Edit content here.
+- **`career/resume/JENNIFER_QUAY_MINNICH_cv.md`** + `career/resume/CV - Brass Sysbar.dc.html` -- the long-form **CV**, with every project. Keep it intact: add new projects here first, then decide whether they also go on the resume.
 
 Export to PDF with the toolbar's **Save / Print PDF** button -- keep the print dialog Margins at Default so the `@page` rules apply. The design is settled; **content is the only thing iterating.** Apply the brand voice guidelines to any new bullets and run the `brand-voice-reviewer` / `copy-editor` subagents before anything ships. There is no LaTeX/Markdown converter pipeline (the old `resume-source.md` plus the `md_to_latex_resume.py` / `md_to_docx_resume.py` converters were retired).
 
-The earlier **"Hairline Pilot"** design (Inter / IBM Plex Mono, pilot-cyan + gold, 7 sections) is **retired** -- archived at `resume/_hairline-pilot-retired/`. Do not build off it.
+The earlier **"Hairline Pilot"** design (Inter / IBM Plex Mono, pilot-cyan + gold, 7 sections) is **retired** -- archived at `career/resume/_archive/hairline-pilot-retired/`. Do not build off it.
 
 ## Subagents & Output Style
 
