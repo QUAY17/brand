@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quay Compute: Knotted Light satellites</title>
+  <style>
+    :root { --ground: #050507; }
+    html, body { margin: 0; height: 100%; background: var(--ground); }
+    /* Background: knotted light. Trefoil, figure-eight, cinquefoil and Hopf-link
+       renders (brand-assets/render-field.py) orbit the mark like satellites, each
+       tagged with its form and view angle. Far ones are smaller, dimmer, slower. */
+    .field, .field-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .field {
+      overflow: hidden;
+      /* the brand owns the center: satellites fade as they pass behind it */
+      -webkit-mask-image: radial-gradient(ellipse 40% 46% at 50% 46%, transparent 45%, #000 100%);
+              mask-image: radial-gradient(ellipse 40% 46% at 50% 46%, transparent 45%, #000 100%);
+    }
+    .orbit {
+      --squash: 0.58;
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: scaleY(var(--squash));
+    }
+    .sat {
+      position: absolute;
+      animation: orbit var(--t) linear infinite;
+    }
+    .sat.rev { animation-direction: reverse; }
+    @keyframes orbit {
+      from { transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))); }
+      to   { transform: rotate(calc(var(--a) + 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg)); }
+    }
+    .sat-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -50%) scaleY(calc(1 / var(--squash)));
+      opacity: var(--o);
+      filter: saturate(0.75);
+      transition: filter 0.9s ease, opacity 0.9s ease;
+    }
+    .sat.far .sat-body { filter: saturate(0.75) blur(0.6px); }
+    /* under the pointer a satellite wakes: full iridescence */
+    .sat.hot .sat-body {
+      filter: saturate(1.9) brightness(1.35) drop-shadow(0 0 14px rgba(170, 140, 255, 0.35));
+      opacity: 0.95;
+    }
+    .knot {
+      width: var(--s);
+      height: var(--s);
+      background: url("satellites.webp") calc(var(--i) * 100% / 9) 0 / 1000% 100% no-repeat;
+      animation: spin var(--spin, 200s) linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .sat-body span {
+      margin-top: -0.6em;
+      font: 400 9px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+      letter-spacing: 0.08em;
+      color: #8E86B8;
+      white-space: nowrap;
+    }
+    .field-veil {
+      background:
+        radial-gradient(ellipse 34% 40% at 50% 46%, rgba(5,5,7,0.9), rgba(5,5,7,0.5) 60%, rgba(5,5,7,0) 100%),
+        radial-gradient(ellipse 26% 12% at 50% 96%, rgba(5,5,7,0.95), rgba(5,5,7,0) 100%);
+    }
+    @media (orientation: portrait) { .orbit { --squash: 1.9; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sat, .knot { animation-play-state: paused; }
+    }
+
+
+  </style>
+</head>
+<body>
+  <!-- Knotted Light: trefoil, figure-eight, cinquefoil and Hopf-link renders
+       (render-field.py -> satellites.webp) orbiting a clear center.
+       Hover a satellite to wake its iridescence. Retired from the home page
+       2026-12-22 because it competed with the mark; kept as a brand asset. -->
+  <div class="field" aria-hidden="true">
+    <div class="orbit">
+      <div class="sat" style="--i:0;--r:46vw;--a:10deg;--t:240s;--s:110px;--o:0.55;--spin:180s"><div class="sat-body"><i class="knot"></i><span>T(2,3)  0°, 45°</span></div></div>
+      <div class="sat far rev" style="--i:1;--r:38vw;--a:70deg;--t:300s;--s:78px;--o:0.4;--spin:240s"><div class="sat-body"><i class="knot"></i><span>HOPF  180°, -45°</span></div></div>
+      <div class="sat" style="--i:2;--r:51vw;--a:132deg;--t:280s;--s:122px;--o:0.5;--spin:200s"><div class="sat-body"><i class="knot"></i><span>4_1  90°, 0°</span></div></div>
+      <div class="sat far" style="--i:3;--r:34vw;--a:200deg;--t:220s;--s:68px;--o:0.34;--spin:160s"><div class="sat-body"><i class="knot"></i><span>T(2,5)  225°, 45°</span></div></div>
+      <div class="sat rev" style="--i:4;--r:44vw;--a:250deg;--t:320s;--s:96px;--o:0.45;--spin:220s"><div class="sat-body"><i class="knot"></i><span>T(2,3)  135°, -45°</span></div></div>
+      <div class="sat" style="--i:5;--r:53vw;--a:298deg;--t:260s;--s:128px;--o:0.5;--spin:260s"><div class="sat-body"><i class="knot"></i><span>HOPF  45°, 0°</span></div></div>
+      <div class="sat far" style="--i:6;--r:36vw;--a:338deg;--t:240s;--s:62px;--o:0.32;--spin:150s"><div class="sat-body"><i class="knot"></i><span>4_1  270°, 45°</span></div></div>
+      <div class="sat" style="--i:7;--r:48vw;--a:172deg;--t:360s;--s:100px;--o:0.45;--spin:210s"><div class="sat-body"><i class="knot"></i><span>T(2,5)  0°, 0°</span></div></div>
+      <div class="sat far rev" style="--i:8;--r:40vw;--a:102deg;--t:200s;--s:72px;--o:0.34;--spin:190s"><div class="sat-body"><i class="knot"></i><span>HOPF  0°, 90°</span></div></div>
+      <div class="sat rev" style="--i:9;--r:42vw;--a:26deg;--t:340s;--s:84px;--o:0.4;--spin:230s"><div class="sat-body"><i class="knot"></i><span>T(2,3)  315°, 0°</span></div></div>
+    </div>
+  </div>
+  <div class="field-veil" aria-hidden="true"></div>
+  <script>
+    // Satellites sit behind the content, so wake them by pointer position.
+    const sats = [...document.querySelectorAll('.sat')];
+    let px = -1e4, py = -1e4;
+    const wake = () => {
+      for (const sat of sats) {
+        const r = sat.querySelector('.knot').getBoundingClientRect();
+        const pad = 14;
+        sat.classList.toggle('hot',
+          px > r.left - pad && px < r.right + pad && py > r.top - pad && py < r.bottom + pad);
+      }
+    };
+    if (window.matchMedia('(hover: hover)').matches) {
+      addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; requestAnimationFrame(wake); });
+      document.addEventListener('pointerleave', () => { px = py = -1e4; wake(); });
+      setInterval(wake, 250);   // satellites drift under a still pointer too
+    }
+
+  </script>
+</body>
+</html>
