@@ -20,7 +20,7 @@
     :root {
       --orange: #E07020;
       --gold: #e4bd54;
-      --charcoal: #2C2A30;
+      --ground: #0E1220;
       --gray: #B0B5BC;
       --gray-dim: #7A8290;
       --white: #E4E6E9;
@@ -33,7 +33,7 @@
 
     body {
       font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--charcoal);
+      background: var(--ground);
       color: var(--white);
       display: flex;
       flex-direction: column;
@@ -85,22 +85,22 @@
       animation: arrive2 10s ease-out 3s forwards, breathe2 42s ease-in-out 13s infinite;
     }
 
-    /* Bottom-center: gold */
+    /* Bottom-center: plum */
     .glow-3 {
       width: 40vw;
       height: 40vw;
-      background: radial-gradient(circle, #C9A84C 0%, #7A6420 35%, transparent 65%);
+      background: radial-gradient(circle, #8E2A6B 0%, #4A1238 35%, transparent 65%);
       filter: blur(60px);
       bottom: -5%;
       left: 38%;
       animation: arrive3 10s ease-out 5s forwards, breathe3 45s ease-in-out 15s infinite;
     }
 
-    /* Left-center: warm amber */
+    /* Left-center: violet */
     .glow-4 {
       width: 38vw;
       height: 38vw;
-      background: radial-gradient(circle, #B86420 0%, #6E3A10 35%, transparent 65%);
+      background: radial-gradient(circle, #6D28D9 0%, #2E1065 35%, transparent 65%);
       filter: blur(60px);
       top: 30%;
       left: -8%;
@@ -130,49 +130,49 @@
     }
 
     /* Phase 1: slow fade in to peak saturation -- each orb arrives staggered */
-    @keyframes arrive1 { 0% { opacity: 0; } 100% { opacity: 0.45; } }
-    @keyframes arrive2 { 0% { opacity: 0; } 100% { opacity: 0.4; } }
-    @keyframes arrive3 { 0% { opacity: 0; } 100% { opacity: 0.35; } }
-    @keyframes arrive4 { 0% { opacity: 0; } 100% { opacity: 0.35; } }
-    @keyframes arrive5 { 0% { opacity: 0; } 100% { opacity: 0.3; } }
-    @keyframes arrive6 { 0% { opacity: 0; } 100% { opacity: 0.25; } }
+    @keyframes arrive1 { 0% { opacity: 0; } 100% { opacity: 0.59; } }
+    @keyframes arrive2 { 0% { opacity: 0; } 100% { opacity: 0.52; } }
+    @keyframes arrive3 { 0% { opacity: 0; } 100% { opacity: 0.45; } }
+    @keyframes arrive4 { 0% { opacity: 0; } 100% { opacity: 0.45; } }
+    @keyframes arrive5 { 0% { opacity: 0; } 100% { opacity: 0.39; } }
+    @keyframes arrive6 { 0% { opacity: 0; } 100% { opacity: 0.33; } }
 
     /* Phase 2: breathing -- deep exhales down to near-nothing,
        full inhales back to peak. Visible lung-like range. */
     @keyframes breathe1 {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
+      0%, 100% { opacity: 0.59; transform: scale(1); }
       30% { opacity: 0.08; transform: scale(0.95); }
-      55% { opacity: 0.42; transform: scale(1.03); }
+      55% { opacity: 0.55; transform: scale(1.03); }
       80% { opacity: 0.1; transform: scale(0.96); }
     }
     @keyframes breathe2 {
-      0%, 100% { opacity: 0.4; transform: scale(1); }
+      0%, 100% { opacity: 0.52; transform: scale(1); }
       25% { opacity: 0.06; transform: scale(0.95); }
-      50% { opacity: 0.38; transform: scale(1.03); }
+      50% { opacity: 0.49; transform: scale(1.03); }
       75% { opacity: 0.08; transform: scale(0.96); }
     }
     @keyframes breathe3 {
-      0%, 100% { opacity: 0.35; transform: scale(1); }
+      0%, 100% { opacity: 0.45; transform: scale(1); }
       35% { opacity: 0.06; transform: scale(0.95); }
-      60% { opacity: 0.32; transform: scale(1.03); }
+      60% { opacity: 0.42; transform: scale(1.03); }
       85% { opacity: 0.08; transform: scale(0.96); }
     }
     @keyframes breathe4 {
-      0%, 100% { opacity: 0.35; transform: scale(1); }
+      0%, 100% { opacity: 0.45; transform: scale(1); }
       20% { opacity: 0.05; transform: scale(0.96); }
-      45% { opacity: 0.32; transform: scale(1.02); }
+      45% { opacity: 0.42; transform: scale(1.02); }
       70% { opacity: 0.07; transform: scale(0.95); }
     }
     @keyframes breathe5 {
-      0%, 100% { opacity: 0.3; transform: scale(1); }
+      0%, 100% { opacity: 0.39; transform: scale(1); }
       30% { opacity: 0.05; transform: scale(0.95); }
-      55% { opacity: 0.28; transform: scale(1.03); }
+      55% { opacity: 0.36; transform: scale(1.03); }
       80% { opacity: 0.06; transform: scale(0.96); }
     }
     @keyframes breathe6 {
-      0%, 100% { opacity: 0.25; transform: scale(1); }
+      0%, 100% { opacity: 0.33; transform: scale(1); }
       35% { opacity: 0.04; transform: scale(0.96); }
-      65% { opacity: 0.22; transform: scale(1.02); }
+      65% { opacity: 0.29; transform: scale(1.02); }
     }
 
     /* Single water drop - one ring expands very slowly per region */
@@ -518,7 +518,7 @@
             <stop offset="0%" stop-color="#E07020"/><stop offset="100%" stop-color="#E4BD54"/>
           </linearGradient>
           <linearGradient id="qoff" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="50" y2="58">
-            <stop offset="0%" stop-color="#6E4A2E"/><stop offset="100%" stop-color="#6E6040"/>
+            <stop offset="0%" stop-color="#7A3A0E"/><stop offset="100%" stop-color="#7C6416"/>
           </linearGradient>
           <radialGradient id="led" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#FFF6D6"/><stop offset="40%" stop-color="#F2D27A"/><stop offset="100%" stop-color="#E4BD54"/>
@@ -533,7 +533,7 @@
         </defs>
         <!-- powered off: unlit Q and a dark LED -->
         <use href="#q" stroke="url(#qoff)"/>
-        <circle cx="11.5" cy="11.5" r="1.8" fill="#3A3539" stroke="#5C5559" stroke-width="0.3"/>
+        <circle cx="11.5" cy="11.5" r="1.8" fill="#232838" stroke="#4A5068" stroke-width="0.3"/>
         <!-- powered on -->
         <g class="led-on">
           <circle class="led-bloom" cx="11.5" cy="11.5" r="3.6" fill="#E4BD54" opacity="0.3" filter="url(#bloom)"/>
