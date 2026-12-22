@@ -17,7 +17,7 @@ brand-assets/                      Logo + favicon SVG masters, design pages, bui
   exports/                         Generated PNG/ICO (gitignored)
 linkedin/                          LinkedIn profile copy and banner
 career/                            PRIVATE, gitignored -- job search
-  resume/                          Resume, CV, cover-letter design sources + content masters
+  resume/                          Resume/CV template, shared content (resume-data.js), cover letter
     _archive/                      Dated PDFs, retired designs, long-form source
   cover-letters/                   Tailored letters and templates
   applications/<company-role>/     One folder per application package
@@ -46,7 +46,7 @@ Key rules:
 - **Dense tool lists belong in the resume's Technical Proficiency section only**, never stacked inside prose bullets or the summary.
 - **Apply the Jargon Test before writing any bullet:** could a non-technical hiring manager understand what was done and why it mattered? If it only parses for someone who already knows the work, rewrite it in plain language.
 - **Understated register.** Secure confidence, not self-promotion -- let the work speak. No marketing adjectives ("innovative", "cutting-edge", "robust"/"scalable" without evidence), no filler endings ("enabling executive-level decision-making").
-- When in doubt, prefer the register in the content master `career/resume/JENNIFER_QUAY_MINNICH_fin.md` -- that is the calibrated target.
+- When in doubt, prefer the register in the resume copy `career/resume/JENNIFER_QUAY_MINNICH_fin.md` (generated from `resume-data.js`) -- that is the calibrated target.
 
 ## Project Disclosure
 
@@ -60,8 +60,9 @@ The resume + cover letter are the **"Brass Sysbar" design** (Syne / Manrope / Je
 
 - `career/resume/Resume - Brass Sysbar.dc.html` and `career/resume/Cover Letter - Brass Sysbar.dc.html` -- Design-Component sources; they need `career/resume/support.js` to render.
 - Self-contained bundled `.html` exports (fonts embedded) for sending / printing. Superseded exports and dated PDFs live in `career/resume/_archive/`.
-- **`career/resume/JENNIFER_QUAY_MINNICH_fin.md`** -- the editable **content master** and source of record for the 3-page general resume, which carries only the highest-impact projects. Edit content here.
-- **`career/resume/JENNIFER_QUAY_MINNICH_cv.md`** + `career/resume/CV - Brass Sysbar.dc.html` -- the long-form **CV**, with every project. Keep it intact: add new projects here first, then decide whether they also go on the resume.
+- **`career/resume/resume-data.js`** -- the **one content source** for both the resume and the CV. Edit content here only. The CV carries every project; the resume carries the projects marked `resume: true`. A bullet only one document carries is written `{ only: "cv" | "resume", text }`. Add new projects here, then decide whether they earn `resume: true`.
+- **`career/resume/build-resume.mjs`** -- run `node build-resume.mjs` after any edit. It rebuilds `CV - Brass Sysbar.dc.html` from the resume template (one design, two variants) and regenerates `JENNIFER_QUAY_MINNICH_fin.md` (resume) and `JENNIFER_QUAY_MINNICH_cv.md` (CV). Those three files are generated -- never edit them by hand. `node build-resume.mjs --check` reports anything out of date.
+- **`career/resume/Resume - Brass Sysbar.dc.html`** -- the one template. A design change made here reaches the CV on the next build.
 
 Export to PDF with the toolbar's **Save / Print PDF** button -- keep the print dialog Margins at Default so the `@page` rules apply. The design is settled; **content is the only thing iterating.** Apply the brand voice guidelines to any new bullets and run the `brand-voice-reviewer` / `copy-editor` subagents before anything ships. There is no LaTeX/Markdown converter pipeline (the old `resume-source.md` plus the `md_to_latex_resume.py` / `md_to_docx_resume.py` converters were retired).
 
