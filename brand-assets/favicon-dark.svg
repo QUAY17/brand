@@ -1,27 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <radialGradient id="bg" cx="30%" cy="80%" r="75%">
-      <stop offset="0%" stop-color="#E07020" stop-opacity="0.16"></stop>
+      <stop offset="0%" stop-color="#E07020" stop-opacity="0.09"></stop>
       <stop offset="100%" stop-color="#18171B" stop-opacity="0"></stop>
     </radialGradient>
     <linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="50" y2="58">
       <stop offset="0%" stop-color="#E07020"></stop><stop offset="100%" stop-color="#E4BD54"></stop>
     </linearGradient>
+    <radialGradient id="led" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF6D6"></stop><stop offset="40%" stop-color="#F2D27A"></stop><stop offset="100%" stop-color="#E4BD54"></stop>
+    </radialGradient>
     <mask id="notch"><rect width="64" height="64" fill="white"></rect><rect x="25.5" y="42" width="13" height="22" fill="black"></rect></mask>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+    <clipPath id="tile"><rect width="64" height="64" rx="4"></rect></clipPath>
+    <filter id="tight" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.6"></feGaussianBlur></filter>
+    <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.8"></feGaussianBlur></filter>
   </defs>
   <rect width="64" height="64" rx="4" fill="#1E1C22"></rect>
   <rect width="64" height="64" rx="4" fill="url(#bg)"></rect>
 
-  <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="2.2" opacity="0.45" filter="url(#glow)"></rect>
-  <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="1.2" opacity="0.95"></rect>
+  <g clip-path="url(#tile)">
+    <!-- frame: faint bloom, tight glow, crisp tube, hot centerline -->
+    <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="2.4" opacity="0.22" filter="url(#bloom)"></rect>
+    <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="2" opacity="0.6" filter="url(#tight)"></rect>
+    <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="1.2"></rect>
+    <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#FFF0C2" stroke-width="0.35"></rect>
 
-  <circle cx="11.5" cy="11.5" r="3.4" fill="#E4BD54" opacity="0.8" filter="url(#glow)"></circle>
-  <circle cx="11.5" cy="11.5" r="1.7" fill="#E4BD54"></circle>
+    <!-- status LED -->
+    <circle cx="11.5" cy="11.5" r="3.6" fill="#E4BD54" opacity="0.3" filter="url(#bloom)"></circle>
+    <circle cx="11.5" cy="11.5" r="2.4" fill="#E4BD54" opacity="0.7" filter="url(#tight)"></circle>
+    <circle cx="11.5" cy="11.5" r="1.8" fill="url(#led)"></circle>
 
-  <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt" filter="url(#glow)" opacity="0.9">
-    <circle cx="32" cy="29" r="18" mask="url(#notch)"></circle>
-    <line x1="32" y1="29" x2="32" y2="55"></line>
+    <!-- Q: crisp stroke with a tight halo and a faint bloom -->
+    <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt" filter="url(#bloom)" opacity="0.18">
+      <circle cx="32" cy="29" r="18" mask="url(#notch)"></circle>
+      <line x1="32" y1="29" x2="32" y2="55"></line>
+    </g>
+    <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt" filter="url(#tight)" opacity="0.55">
+      <circle cx="32" cy="29" r="18" mask="url(#notch)"></circle>
+      <line x1="32" y1="29" x2="32" y2="55"></line>
+    </g>
   </g>
   <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt">
     <circle cx="32" cy="29" r="18" mask="url(#notch)"></circle>
