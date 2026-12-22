@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0B">
   <title>Quay Compute | Designing Intelligence, Developing the Future</title>
   <meta name="description" content="ML/AI Engineer | ICML 2026 Co-Author | Federal AI Infrastructure | Research to Production">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -30,6 +31,7 @@
       height: 100%;
       overflow: hidden;
     }
+    html { background: var(--ground); }
 
     body {
       font-family: 'Inter', -apple-system, sans-serif;
@@ -80,7 +82,10 @@
         radial-gradient(ellipse 30% 34% at 50% 40%, rgba(10,10,11,0.88), rgba(10,10,11,0.45) 60%, rgba(10,10,11,0) 100%),
         radial-gradient(ellipse 26% 12% at 50% 96%, rgba(10,10,11,0.9), rgba(10,10,11,0) 100%);
     }
-    .corners { inset: 18px; }
+    .corners {
+      inset: calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right))
+             calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+    }
     .corners i {
       position: absolute;
       width: 14px;
@@ -207,7 +212,7 @@
     .ticker-item {
       position: absolute;
       width: 100%;
-      height: 5rem;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -245,6 +250,7 @@
       color: var(--gold);
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      text-wrap: balance;
     }
 
     .links {
@@ -275,7 +281,7 @@
 
     .footer {
       position: absolute;
-      bottom: 1rem;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
       left: 0;
       right: 0;
       text-align: center;
@@ -295,8 +301,9 @@
         letter-spacing: 0.15em;
       }
 
+      /* sized to the screen so the longest highlight stays on one line */
       .ticker-stat {
-        font-size: 1.35rem;
+        font-size: min(1.35rem, 4.4vw);
       }
 
       .links {
@@ -327,7 +334,21 @@
       .name { margin-bottom: 0.75rem; }
       .tagline { margin-bottom: 1.5rem; }
       .divider { margin: 0 auto 1.25rem; }
-      .ticker-wrapper { margin-bottom: 1.5rem; height: 3rem; }
+      .ticker-wrapper { margin-bottom: 1.5rem; height: 3.5rem; }
+    }
+
+    /* phones held sideways: compress the stack so the highlight clears the footer links */
+    @media (max-height: 500px) {
+      .container { padding-top: 0; padding-bottom: 3.5rem; }
+      .logo { width: clamp(52px, 14vh, 72px); margin-bottom: 0.6rem; }
+      .name { font-size: 1.05rem; margin-bottom: 0.5rem; }
+      .tagline { font-size: 0.5rem; margin-bottom: 0.9rem; }
+      .divider { margin: 0 auto 0.6rem; }
+      .ticker-wrapper { margin-bottom: 0; height: 3rem; }
+      .ticker-context { font-size: 0.6rem; }
+      .ticker-stat { font-size: 1.1rem; }
+      .footer { bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
+      .links { margin-bottom: 0.35rem; }
     }
   </style>
 </head>
@@ -581,6 +602,9 @@
       // so the wave rolls across the city's buildings and leaves the avenue clear.
       // Drawn in depth order with the towers, so it shows through the glass.
       const FLOOR = 0.12, BAY = 0.1;
+      // a phone shows the same city on a smaller canvas, so fewer points read as the same stipple
+      // and keep the frame rate up on mobile GPUs
+      const KEEP = Math.min(innerWidth, innerHeight) < 600 ? 0.28 : 0.45;
       const dots = [];
       for (const b of blocks) {
         if (b.z > 36) continue;
@@ -594,7 +618,7 @@
             const len = Math.hypot(bx - ax, bz - az), bays = Math.max(1, Math.floor(len / bay));
             for (let fy = Math.ceil(sg.y0 / fl) * fl; fy < sg.y1; fy += fl) {
               for (let q = 0; q < bays; q++) {
-                if (rnd() > 0.45) continue;              // sparse stipple, not a solid grid
+                if (rnd() > KEEP) continue;              // sparse stipple, not a solid grid
                 const u = (q + 0.5) / bays;
                 dots.push({ b, x: ax + (bx - ax) * u, z: az + (bz - az) * u, y: fy, k: rnd() });
               }
