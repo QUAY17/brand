@@ -20,7 +20,7 @@
     :root {
       --orange: #E07020;
       --gold: #e4bd54;
-      --ground: #0E1220;
+      --ground: #060813;
       --gray: #B0B5BC;
       --gray-dim: #7A8290;
       --white: #E4E6E9;
@@ -43,9 +43,6 @@
     }
 
     /* Fade in on load -- slow emergence */
-    .glow, .drop-ring {
-      animation-fill-mode: both;
-    }
     body {
       animation: fadeInPage 8s ease-out forwards;
     }
@@ -54,181 +51,45 @@
       100% { opacity: 1; }
     }
 
-    /* Color wash orbs -- fade in to full saturation, then breathe */
-    .glow {
+    /* Background: a modern city with depth. A live perspective scene (script
+       below): sculptural towers built from floor slabs -- twisting, tapering,
+       cantilevered, rounded, leaning, wedge-shaped -- mixed with straight glass
+       boxes, setbacks, pencil towers and balcony condos, line an avenue running
+       to a curved horizon, rising into
+       place on load, their edges catching brass and pilot-cyan light,
+       distance fading them into navy haze, light running the avenue.
+       Out-of-focus motes drift in front. The center stays clear for the mark. (The
+       knotted-light satellites are kept as brand-assets/satellites.html.) */
+    .field, .field-veil, .corners {
       position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
+      inset: 0;
       z-index: 0;
-      opacity: 0;
-    }
-
-    /* Bottom-left: purple */
-    .glow-1 {
-      width: 45vw;
-      height: 45vw;
-      background: radial-gradient(circle, #5B2D9E 0%, #2E1555 35%, transparent 65%);
-      filter: blur(60px);
-      bottom: -8%;
-      left: -5%;
-      animation: arrive1 10s ease-out 1s forwards, breathe1 36s ease-in-out 11s infinite;
-    }
-
-    /* Right-center: blue */
-    .glow-2 {
-      width: 42vw;
-      height: 42vw;
-      background: radial-gradient(circle, #2563EB 0%, #0F2860 35%, transparent 65%);
-      filter: blur(60px);
-      top: 22%;
-      right: -5%;
-      animation: arrive2 10s ease-out 3s forwards, breathe2 42s ease-in-out 13s infinite;
-    }
-
-    /* Bottom-center: plum */
-    .glow-3 {
-      width: 40vw;
-      height: 40vw;
-      background: radial-gradient(circle, #8E2A6B 0%, #4A1238 35%, transparent 65%);
-      filter: blur(60px);
-      bottom: -5%;
-      left: 38%;
-      animation: arrive3 10s ease-out 5s forwards, breathe3 45s ease-in-out 15s infinite;
-    }
-
-    /* Left-center: violet */
-    .glow-4 {
-      width: 38vw;
-      height: 38vw;
-      background: radial-gradient(circle, #6D28D9 0%, #2E1065 35%, transparent 65%);
-      filter: blur(60px);
-      top: 30%;
-      left: -8%;
-      animation: arrive4 10s ease-out 4s forwards, breathe4 40s ease-in-out 14s infinite;
-    }
-
-    /* Top-left: purple accent */
-    .glow-5 {
-      width: 35vw;
-      height: 35vw;
-      background: radial-gradient(circle, #9333EA 0%, #3A1B65 35%, transparent 65%);
-      filter: blur(60px);
-      top: -5%;
-      left: 5%;
-      animation: arrive5 10s ease-out 2s forwards, breathe5 38s ease-in-out 12s infinite;
-    }
-
-    /* Top-right: deep blue accent */
-    .glow-6 {
-      width: 38vw;
-      height: 38vw;
-      background: radial-gradient(circle, #1E3A6E 0%, #0C2550 35%, transparent 65%);
-      filter: blur(60px);
-      top: -5%;
-      right: 5%;
-      animation: arrive6 10s ease-out 6s forwards, breathe6 44s ease-in-out 16s infinite;
-    }
-
-    /* Phase 1: slow fade in to peak saturation -- each orb arrives staggered */
-    @keyframes arrive1 { 0% { opacity: 0; } 100% { opacity: 0.32; } }
-    @keyframes arrive2 { 0% { opacity: 0; } 100% { opacity: 0.29; } }
-    @keyframes arrive3 { 0% { opacity: 0; } 100% { opacity: 0.25; } }
-    @keyframes arrive4 { 0% { opacity: 0; } 100% { opacity: 0.25; } }
-    @keyframes arrive5 { 0% { opacity: 0; } 100% { opacity: 0.21; } }
-    @keyframes arrive6 { 0% { opacity: 0; } 100% { opacity: 0.18; } }
-
-    /* Phase 2: breathing -- deep exhales down to near-nothing,
-       full inhales back to peak. Visible lung-like range. */
-    @keyframes breathe1 {
-      0%, 100% { opacity: 0.32; transform: scale(1); }
-      30% { opacity: 0.08; transform: scale(0.95); }
-      55% { opacity: 0.3; transform: scale(1.03); }
-      80% { opacity: 0.1; transform: scale(0.96); }
-    }
-    @keyframes breathe2 {
-      0%, 100% { opacity: 0.29; transform: scale(1); }
-      25% { opacity: 0.06; transform: scale(0.95); }
-      50% { opacity: 0.27; transform: scale(1.03); }
-      75% { opacity: 0.08; transform: scale(0.96); }
-    }
-    @keyframes breathe3 {
-      0%, 100% { opacity: 0.25; transform: scale(1); }
-      35% { opacity: 0.06; transform: scale(0.95); }
-      60% { opacity: 0.23; transform: scale(1.03); }
-      85% { opacity: 0.08; transform: scale(0.96); }
-    }
-    @keyframes breathe4 {
-      0%, 100% { opacity: 0.25; transform: scale(1); }
-      20% { opacity: 0.05; transform: scale(0.96); }
-      45% { opacity: 0.23; transform: scale(1.02); }
-      70% { opacity: 0.07; transform: scale(0.95); }
-    }
-    @keyframes breathe5 {
-      0%, 100% { opacity: 0.21; transform: scale(1); }
-      30% { opacity: 0.05; transform: scale(0.95); }
-      55% { opacity: 0.2; transform: scale(1.03); }
-      80% { opacity: 0.06; transform: scale(0.96); }
-    }
-    @keyframes breathe6 {
-      0%, 100% { opacity: 0.18; transform: scale(1); }
-      35% { opacity: 0.04; transform: scale(0.96); }
-      65% { opacity: 0.16; transform: scale(1.02); }
-    }
-
-    /* Single water drop - one ring expands very slowly per region */
-    .drop-origin {
-      position: fixed;
       pointer-events: none;
-      z-index: 0;
     }
-
-    .drop-ring {
+    .field {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background:
+        linear-gradient(rgba(140, 160, 190, 0.035) 1px, transparent 1px) 0 0 / 50px 50px,
+        linear-gradient(90deg, rgba(140, 160, 190, 0.035) 1px, transparent 1px) 0 0 / 50px 50px;
+    }
+    .field-veil {
+      background:
+        radial-gradient(ellipse 30% 34% at 50% 40%, rgba(6,8,19,0.88), rgba(6,8,19,0.45) 60%, rgba(6,8,19,0) 100%),
+        radial-gradient(ellipse 26% 12% at 50% 96%, rgba(6,8,19,0.9), rgba(6,8,19,0) 100%);
+    }
+    .corners { inset: 18px; }
+    .corners i {
       position: absolute;
-      width: 30vw;
-      height: 30vw;
-      border-radius: 50%;
-      border: 1px solid rgba(44, 42, 48, 0.4);
-      top: 50%;
-      left: 50%;
-      filter: blur(6px);
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.3);
+      width: 14px;
+      height: 14px;
+      border: 0 solid rgba(160, 180, 210, 0.35);
     }
-
-    .drop-origin-1 { bottom: 15%; left: 12%; }
-    .drop-origin-1 .drop-ring {
-      animation: waterDrop 36s ease-in-out 8s infinite;
-    }
-
-    .drop-origin-2 { top: 20%; right: 15%; }
-    .drop-origin-2 .drop-ring {
-      width: 32vw; height: 32vw;
-      animation: waterDrop 40s ease-in-out 22s infinite;
-    }
-
-    .drop-origin-3 { bottom: 12%; left: 50%; }
-    .drop-origin-3 .drop-ring {
-      width: 28vw; height: 28vw;
-      animation: waterDrop 38s ease-in-out 35s infinite;
-    }
-
-    @keyframes waterDrop {
-      0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-      8% { opacity: 0.25; }
-      25% { opacity: 0.15; }
-      50% { opacity: 0.06; transform: translate(-50%, -50%) scale(0.8); }
-      70% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
-      71%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-    }
-
-    @media (max-width: 600px) {
-      .drop-origin-1 { bottom: 20%; left: 5%; }
-      .drop-origin-1 .drop-ring { width: 55vw; height: 55vw; }
-      .drop-origin-2 { top: 15%; right: 5%; }
-      .drop-origin-2 .drop-ring { width: 60vw; height: 60vw; }
-      .drop-origin-3 { bottom: 10%; left: 40%; }
-      .drop-origin-3 .drop-ring { width: 50vw; height: 50vw; }
-    }
+    .corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+    .corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+    .corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+    .corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
 
     .container {
       position: relative;
@@ -441,52 +302,6 @@
         gap: 1.5rem;
       }
 
-      .glow { filter: blur(55px) !important; }
-
-      /* Scale orbs up to fill portrait viewport similarly to desktop.
-         Positions mirror desktop distribution proportionally. */
-      .glow-1 {
-        width: 85vw;
-        height: 85vw;
-        bottom: -8%;
-        left: -10%;
-      }
-
-      .glow-2 {
-        width: 80vw;
-        height: 80vw;
-        top: 18%;
-        right: -10%;
-      }
-
-      .glow-3 {
-        width: 75vw;
-        height: 75vw;
-        bottom: -5%;
-        left: 20%;
-      }
-
-      .glow-4 {
-        width: 72vw;
-        height: 72vw;
-        top: 28%;
-        left: -15%;
-      }
-
-      .glow-5 {
-        width: 65vw;
-        height: 65vw;
-        top: -5%;
-        left: -5%;
-      }
-
-      .glow-6 {
-        width: 70vw;
-        height: 70vw;
-        top: -5%;
-        right: -3%;
-      }
-
     }
 
     @media (max-width: 380px) {
@@ -517,16 +332,9 @@
 </head>
 <body>
 
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
-  <div class="glow glow-3"></div>
-  <div class="glow glow-4"></div>
-  <div class="glow glow-5"></div>
-  <div class="glow glow-6"></div>
-
-  <div class="drop-origin drop-origin-1"><div class="drop-ring"></div></div>
-  <div class="drop-origin drop-origin-2"><div class="drop-ring"></div></div>
-  <div class="drop-origin drop-origin-3"><div class="drop-ring"></div></div>
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="field-veil" aria-hidden="true"></div>
 
   <main class="container">
 
@@ -633,7 +441,7 @@
       <a href="https://linkedin.com/in/jennifer-quay-minnich" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:quay@quay-cncpts.com">Email</a>
     </nav>
-    <span>Quay Compute &mdash; Miami, FL</span>
+    <span>QUAY Concepts &mdash; Miami Beach, FL</span>
   </footer>
 
   <script>
@@ -642,6 +450,356 @@
       setTimeout(() => logo.classList.add('on'), 1500);
       logo.addEventListener('click', () => logo.classList.toggle('on'));
     }
+
+    // Background scene: a city of geometric blocks lining an avenue that runs
+    // to a curved horizon. Glass and stone volumes catch brass and cyan light on
+    // their edges; distance fades them into navy haze; light runs the avenue.
+    (() => {
+      const cv = document.querySelector('canvas.field');
+      const ctx = cv.getContext('2d');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const seed = (a) => () => {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const rnd = seed(19);
+      const BRASS = '228,189,84', CYAN = '95,217,245', VIOLET = '150,128,255', RED = '255,92,72';
+      const CAM = 1.4, AVE = 2.6;              // camera height, avenue half-width
+      const FOG = [22, 32, 62];
+
+      // towers: stacks of floor slabs of any plan shape, so levels and layers read.
+      // kinds: twist, taper (turns as it narrows), stack (cantilevered volumes),
+      // round (oval glass), lean, flatiron (wedge plan). Street frontage stays low.
+      const rect = (w, d) => [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]];
+      const chamfer = (w, d, c = 0.22) => {
+        const a = w / 2, b = d / 2, cw = w * c, cd = d * c;
+        return [[-a + cw, -b], [a - cw, -b], [a, -b + cd], [a, b - cd], [a - cw, b], [-a + cw, b], [-a, b - cd], [-a, -b + cd]];
+      };
+      const oval = (w, d, n = 16) => Array.from({ length: n }, (_, i) => {
+        const t = (i / n) * Math.PI * 2;
+        return [Math.cos(t) * w / 2, Math.sin(t) * d / 2];
+      });
+      const wedge = (w, d) => [[-w / 2, d / 2], [-w / 2, -d / 4], [0, -d / 2], [w / 2, -d / 4], [w / 2, d / 2]];
+      const slabs = (n, h, fn) => Array.from({ length: n }, (_, k) => ({ y0: (k / n) * h, y1: ((k + 1) / n) * h, ...fn(k / Math.max(1, n - 1)) }));
+
+      const build = (kind, w, d, h) => {
+        if (kind === 'twist') {
+          const plan = rnd() < 0.5 ? chamfer(w, d * 0.8) : rect(w, d * 0.75);
+          const turn = (rnd() < 0.5 ? -1 : 1) * (0.7 + rnd() * 0.8);
+          return slabs(Math.max(10, Math.min(30, Math.round(h / 0.3))), h, (u) => ({ plan, rot: turn * u, s: 1 }));
+        }
+        if (kind === 'taper') {
+          const plan = rect(w, w);
+          return slabs(12, h, (u) => ({ plan, rot: (Math.PI / 4) * u, s: 1 - 0.45 * u }));
+        }
+        if (kind === 'stack') {
+          const out = []; let y = 0;
+          const n = 4 + Math.floor(rnd() * 4);
+          for (let i = 0; i < n; i++) {
+            const hh = Math.min(h - y, 0.5 + rnd() * 0.9);
+            if (hh <= 0.05) break;
+            out.push({ y0: y, y1: y + hh, plan: rect(w * (0.6 + rnd() * 0.55), d * (0.6 + rnd() * 0.55)),
+                       rot: rnd() < 0.3 ? 0.25 : 0, s: 1, ox: (rnd() - 0.5) * w * 0.55, oz: (rnd() - 0.5) * d * 0.5 });
+            y += hh;
+          }
+          return out;
+        }
+        if (kind === 'round') {
+          const plan = oval(w, d * 0.85);
+          return slabs(3, h, (u) => ({ plan, rot: 0, s: 1 - 0.18 * u }));
+        }
+        if (kind === 'lean') {
+          const plan = chamfer(w * 0.85, d * 0.7, 0.15), lean = (rnd() < 0.5 ? -1 : 1) * w * 0.6;
+          return slabs(14, h, (u) => ({ plan, rot: 0, s: 1, ox: lean * u }));
+        }
+        if (kind === 'flatiron') return [{ y0: 0, y1: h, plan: wedge(w, d), rot: 0, s: 1 }];
+        // the straights: glass curtain wall, New York setback, pencil tower, Miami condo
+        if (kind === 'setback') return [
+          { y0: 0, y1: h * 0.5, plan: rect(w, d), rot: 0, s: 1 },
+          { y0: h * 0.5, y1: h * 0.78, plan: rect(w, d), rot: 0, s: 0.78 },
+          { y0: h * 0.78, y1: h, plan: rect(w, d), rot: 0, s: 0.52 }];
+        if (kind === 'pencil') { const q = 0.55 + rnd() * 0.3; return [{ y0: 0, y1: h, plan: rect(q, q), rot: 0, s: 1 }]; }
+        if (kind === 'condo') return [{ y0: 0, y1: h * 0.6, plan: rect(w, d), rot: 0, s: 1, bands: true }];
+        return [{ y0: 0, y1: h, plan: rect(w, d), rot: 0, s: 1 }];       // glass box
+      };
+
+      const blocks = [];
+      // a continuous glass podium along each side of the avenue, its height
+      // swelling gently; the towers rise from it
+      for (const side of [-1, 1]) {
+        for (let z = 4.4; z < 60; z += 1.6) {
+          const h = 0.45 + 0.3 * (0.5 + 0.5 * Math.sin(z * 0.28 + side * 1.3));
+          blocks.push({
+            x: side * (AVE + 0.75), z: z + 0.8, w: 1.5, d: 1.6, h, kind: 'podium',
+            segs: [{ y0: 0, y1: h, plan: rect(1.5, 1.6), rot: 0, s: 1 }],
+            skin: 'glass', edge: BRASS, lit: false, ph: 0, sp: 0, crown: false, noGlow: true,
+            delay: 150 + z * 25, seed: Math.floor(rnd() * 1e9),
+          });
+        }
+      }
+      for (const side of [-1, 1]) {
+        let z = 4.4;
+        while (z < 60) {
+          const d = 1 + rnd() * 1.5;
+          for (let row = 1; row < 4; row++) {
+            if (z > 14 && rnd() < 0.35) continue;           // near rows always filled
+            const w = row === 0 ? 0.8 + rnd() * 0.8 : 1 + rnd() * 1.3;
+            const x0 = AVE + 1.6 + (row - 1) * 2.6 + rnd() * 0.4;
+            const r = rnd();
+            let kind, h;
+            if (row === 0) {
+              kind = ['stack', 'round', 'flatiron', 'box', 'condo', 'stack'][Math.floor(r * 6)];
+              h = Math.min(0.35 + z * 0.09, 0.8 + rnd() * 2.5);
+            } else {
+              kind = r < 0.14 ? 'twist' : r < 0.24 ? 'taper' : r < 0.36 ? 'stack' : r < 0.46 ? 'round'
+                : r < 0.52 ? 'lean' : r < 0.58 ? 'flatiron' : r < 0.72 ? 'box' : r < 0.82 ? 'setback'
+                : r < 0.9 ? 'pencil' : 'condo';
+              h = 3 + Math.pow(rnd(), 1.3) * 8;
+            }
+            const segs = build(kind, w, d, h);
+            if (!segs.length) continue;
+            blocks.push({
+              x: side * (x0 + w / 2), z: z + d / 2, w, d, segs, h: segs[segs.length - 1].y1, kind,
+              skin: rnd() < 0.75 ? 'glass' : 'stone',
+              edge: rnd() < 0.6 ? BRASS : CYAN, lit: rnd() < 0.3, ph: rnd(), sp: 0.03 + rnd() * 0.05,
+              crown: row > 0 && rnd() < 0.5, delay: 250 + rnd() * 2200, seed: Math.floor(rnd() * 1e9),
+            });
+          }
+          z += d + 0.6 + rnd() * 1.1;
+        }
+      }
+      blocks.sort((a, b) => b.z - a.z);
+      const lanes = Array.from({ length: 10 }, (_, i) => ({
+        x: (i % 2 ? 1 : -1) * (AVE - 0.35), ph: rnd(), sp: 0.04 + rnd() * 0.05,
+        c: i % 3 ? BRASS : CYAN,
+      }));
+      const motes = Array.from({ length: 20 }, () => ({
+        x: rnd(), y: 0.45 + rnd() * 0.55, r: 3 + Math.pow(rnd(), 2) * 12,
+        c: [BRASS, CYAN, VIOLET][Math.floor(rnd() * 2.4)], a: 0.08 + rnd() * 0.2,
+        ph: rnd() * 6.28, d: 0.4 + rnd(),
+      }));
+      const stars = Array.from({ length: 170 }, () => ({ x: rnd(), y: rnd(), a: 0.05 + rnd() * 0.3 }));
+
+      const sprite = {};
+      for (const c of [BRASS, CYAN, VIOLET, RED]) {
+        const g = document.createElement('canvas'); g.width = g.height = 64;
+        const gx = g.getContext('2d');
+        const r = gx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        r.addColorStop(0, `rgba(${c},1)`); r.addColorStop(0.25, `rgba(${c},0.45)`); r.addColorStop(1, `rgba(${c},0)`);
+        gx.fillStyle = r; gx.fillRect(0, 0, 64, 64);
+        sprite[c] = g;
+      }
+      let alphaK = 1;                           // per-tower transparency
+      const glow = (c, x, y, r, a) => {
+        if (a <= 0.01) return;
+        ctx.globalAlpha = a * alphaK; ctx.drawImage(sprite[c], x - r, y - r, r * 2, r * 2); ctx.globalAlpha = alphaK;
+      };
+
+      let W, H, cx, hy, f, bend, camX = 0, mx = 0, tmx = 0;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cx = W / 2; hy = H * (W < 700 ? 0.66 : 0.62);
+        f = Math.max(W * 0.55, H * 0.8);
+        bend = (H * 0.05) / Math.pow(W / 2, 2);
+      };
+      const horizon = (sx) => hy + bend * (sx - cx) * (sx - cx);
+      const P = (x, y, z) => {
+        const sx = cx + ((x - camX) * f) / z;
+        return [sx, horizon(sx) + ((CAM - y) * f) / z];
+      };
+      const haze = (z) => Math.min(1, Math.max(0, (z - 4) / 50));
+      const shade = (base, z, k = 1) => {
+        const h = haze(z);
+        return `rgb(${base.map((v, i) => Math.round((v * k) * (1 - h) + FOG[i] * h)).join(',')})`;
+      };
+      const quad = (pts, fill) => {
+        ctx.beginPath(); ctx.moveTo(...pts[0]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(...pts[i]);
+        ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+      };
+      const line = (p0, p1, style, w) => {
+        ctx.beginPath(); ctx.moveTo(...p0); ctx.lineTo(...p1);
+        ctx.strokeStyle = style; ctx.lineWidth = w; ctx.stroke();
+      };
+
+      // facades: [base color, reflected-sky color at the top]; light falls from the
+      // left and from the avenue, so each face shades by the way it turns
+      const SKIN = { glass: [[7, 12, 24], [26, 44, 76]], stone: [[13, 14, 22], [30, 32, 46]] };
+      const LIGHT = [-0.55, -0.83];
+      const GLASS = 0.42;                       // face opacity: towers read as glass
+      const mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+
+      const drawBlock = (b, t) => {
+        if (b.z - b.d / 2 < 3.8) return;
+        const grow = still ? 1 : Math.min(1, Math.max(0, (t - b.delay) / 1600));
+        if (grow <= 0) return;
+        const sc = 1 - Math.pow(1 - grow, 3);
+        const zn = b.z - b.d / 2, fade = 1 - haze(zn), px = f / zn;
+        // towers behind the mark keep their height but turn to faint glass
+        const [sl] = P(b.x - b.w / 2, 0, zn), [sr] = P(b.x + b.w / 2, 0, zn);
+        const near = Math.min(Math.abs(sl - cx), Math.abs(sr - cx)) / (W * 0.24);
+        const kk = Math.min(1, Math.max(0, (near - 0.3) / 0.7));
+        alphaK = 0.1 + 0.9 * kk * kk * (3 - 2 * kk);
+        ctx.globalAlpha = alphaK;
+        const wr = seed(b.seed);
+        const [lo, hi] = SKIN[b.skin];
+        const floorLine = b.skin === 'glass' ? `rgba(${CYAN},${0.1 * fade})` : `rgba(160,170,200,${0.07 * fade})`;
+        let topRing = null;
+
+        for (const sg of b.segs) {
+          const y0 = sg.y0 * sc, y1 = sg.y1 * sc;
+          if (y1 - y0 < 0.005) continue;
+          const c = Math.cos(sg.rot), sn = Math.sin(sg.rot), k = sg.s;
+          const ox = b.x + (sg.ox || 0), oz = b.z + (sg.oz || 0);
+          const V = sg.plan.map(([u, v]) => [ox + (u * c - v * sn) * k, oz + (u * sn + v * c) * k]);
+          const n = V.length;
+          const col = mix(lo, hi, Math.min(1, ((sg.y0 + sg.y1) / 2) / b.h));
+          const faces = [];
+          for (let i = 0; i < n; i++) {
+            const [ax, az] = V[i], [bx, bz] = V[(i + 1) % n];
+            let nx = bz - az, nz = -(bx - ax);
+            const mxw = (ax + bx) / 2 - ox, mzw = (az + bz) / 2 - oz;
+            if (nx * mxw + nz * mzw < 0) { nx = -nx; nz = -nz; }
+            const len = Math.hypot(nx, nz) || 1; nx /= len; nz /= len;
+            const front = nx * (camX - (ax + bx) / 2) + nz * (0 - (az + bz) / 2) > 0;
+            faces.push({ ax, az, bx, bz, front, lit: 0.75 + 0.55 * Math.max(0, nx * LIGHT[0] + nz * LIGHT[1]) });
+          }
+          // glass: the far side first, seen through the near side
+          for (const pass of [false, true]) {
+            for (const fc of faces) {
+              if (fc.front !== pass) continue;
+              const { ax, az, bx, bz } = fc;
+              const face = [P(ax, y0, az), P(bx, y0, bz), P(bx, y1, bz), P(ax, y1, az)];
+              ctx.globalAlpha = alphaK * (pass ? GLASS : GLASS * 0.6);
+              quad(face, shade(col, (az + bz) / 2, pass ? fc.lit : fc.lit * 0.7));
+              ctx.globalAlpha = alphaK * (pass ? 1 : 0.5);
+              line(face[3], face[2], floorLine, 0.6);                       // slab edge: the level
+              line(face[0], face[3], floorLine, 0.5);                       // vertical edge
+              if (!pass) continue;
+              if (y1 - y0 > 0.45 && px * 0.22 > 2.5) {                       // tall face: floors and mullions
+                const step = sg.bands ? 0.28 : 0.24;
+                const band = sg.bands ? `rgba(225,230,242,${0.16 * fade})` : floorLine, bw = sg.bands ? Math.max(1, px / 120) : 0.5;
+                for (let y = y0 + step; y < y1 - 0.02; y += step) line(P(ax, y, az), P(bx, y, bz), band, bw);
+                const fl = Math.hypot(bx - ax, bz - az), m = Math.floor(fl / 0.2);
+                for (let j = 1; j < m; j++) {
+                  const u = j / m;
+                  line(P(ax + (bx - ax) * u, y0, az + (bz - az) * u), P(ax + (bx - ax) * u, y1, az + (bz - az) * u), floorLine, 0.5);
+                }
+              }
+              if (px * 0.2 < 13 && wr() < 0.18) {                            // an occasional lit window
+                const u = 0.15 + wr() * 0.7, y = y0 + (y1 - y0) * (0.2 + wr() * 0.6);
+                const [wx, wy] = P(ax + (bx - ax) * u, y, az + (bz - az) * u), sz = Math.max(1, px / 90);
+                ctx.fillStyle = wr() < 0.7 ? `rgba(${BRASS},${0.42 * fade})` : `rgba(200,230,255,${0.26 * fade})`;
+                ctx.fillRect(wx, wy, sz * 1.6, sz);
+              }
+            }
+          }
+          ctx.globalAlpha = alphaK * GLASS;
+          if (y1 < CAM) quad(V.map(([x, z]) => P(x, y1, z)), shade(col, b.z, 1.5));          // roof seen from above
+          if (y0 > CAM) quad(V.map(([x, z]) => P(x, y0, z)), shade(lo, b.z, 0.7));           // cantilever underside
+          ctx.globalAlpha = alphaK;
+          topRing = { V, y1 };
+        }
+        if (!topRing) { alphaK = 1; ctx.globalAlpha = 1; return; }
+
+        // the roofline catches the light; a glow at its nearest corner
+        const ring = topRing.V.map(([x, z]) => P(x, topRing.y1, z));
+        ctx.beginPath(); ctx.moveTo(...ring[0]);
+        for (let i = 1; i < ring.length; i++) ctx.lineTo(...ring[i]);
+        ctx.closePath(); ctx.strokeStyle = `rgba(${b.edge},${0.5 * fade})`; ctx.lineWidth = Math.max(0.6, px / 220); ctx.stroke();
+        let best = ring[0];
+        for (const q of ring) if (Math.abs(q[0] - cx) < Math.abs(best[0] - cx)) best = q;
+        if (!b.noGlow) glow(b.edge, best[0], best[1], 2 + px / 40, 0.6 * fade);
+        if (b.lit) {
+          const q = (t * 0.001 * b.sp + b.ph) % 1, [gx, gy] = P(b.x, b.h * sc * q, zn);
+          glow(b.edge, gx, gy, 2 + px / 50, 0.7 * fade * (1 - q * 0.6));
+        }
+        // crown: a mast and a slow red aviation light
+        if (b.crown && grow >= 1) {
+          const cxw = topRing.V.reduce((a, v) => a + v[0], 0) / topRing.V.length;
+          const czw = topRing.V.reduce((a, v) => a + v[1], 0) / topRing.V.length;
+          const [m0x, m0y] = P(cxw, b.h, czw), [, m1y] = P(cxw, b.h + 0.5, czw);
+          line([m0x, m0y], [m0x, m1y], `rgba(170,180,200,${0.35 * fade})`, Math.max(0.5, px / 300));
+          const on = Math.sin(t * 0.0025 + b.ph * 6.28) > 0.55;
+          glow(RED, m0x, m1y, 2 + px / 70, (on ? 0.85 : 0.12) * fade);
+        }
+        alphaK = 1; ctx.globalAlpha = 1;
+      };
+
+      const draw = (t) => {
+        mx += (tmx - mx) * 0.03;
+        camX = 0.5 * Math.sin(t * 0.00003) + mx * 0.5;
+        ctx.clearRect(0, 0, W, H);
+
+        for (const s of stars) {
+          const y = s.y * hy * 0.95;
+          if (y < horizon(s.x * W) - 6) { ctx.fillStyle = `rgba(200,215,240,${s.a})`; ctx.fillRect(s.x * W, y, 1, 1); }
+        }
+        const curve = () => { ctx.moveTo(-20, horizon(-20)); for (let x = -20; x <= W + 20; x += 20) ctx.lineTo(x, horizon(x)); };
+        ctx.beginPath(); curve(); ctx.lineTo(W + 20, hy - H * 0.32); ctx.lineTo(-20, hy - H * 0.32); ctx.closePath();
+        let g = ctx.createLinearGradient(0, hy, 0, hy - H * 0.32);
+        g.addColorStop(0, 'rgba(70,110,190,0.18)'); g.addColorStop(1, 'rgba(70,110,190,0)');
+        ctx.fillStyle = g; ctx.fill();
+        ctx.beginPath(); curve(); ctx.lineTo(W + 20, H); ctx.lineTo(-20, H); ctx.closePath();
+        g = ctx.createLinearGradient(0, hy, 0, H);
+        g.addColorStop(0, 'rgba(26,38,72,0.55)'); g.addColorStop(1, 'rgba(8,11,24,0.3)');
+        ctx.fillStyle = g; ctx.fill();
+
+        // receding ground grid
+        for (let gx = -40; gx <= 40; gx += 2) {
+          ctx.beginPath();
+          for (let i = 0; i <= 20; i++) {
+            const [sx, sy] = P(gx, 0, 1.6 * Math.pow(40, i / 20));
+            i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy);
+          }
+          ctx.strokeStyle = 'rgba(120,150,210,0.06)'; ctx.lineWidth = 1; ctx.stroke();
+        }
+        for (let k = 0; k < 14; k++) {
+          const z = 2 * Math.pow(1.3, k);
+          ctx.beginPath();
+          for (let gx = -60; gx <= 60; gx += 3) { const [sx, sy] = P(gx, 0, z); gx === -60 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy); }
+          ctx.strokeStyle = `rgba(120,150,210,${0.08 * (1 - haze(z)) + 0.02})`; ctx.stroke();
+        }
+
+        // avenue edges, light running toward the horizon
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 20; i++) { const [sx, sy] = P(sgn * (AVE - 0.35), 0, 1.6 * Math.pow(40, i / 20)); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); }
+          ctx.strokeStyle = `rgba(${BRASS},0.22)`; ctx.lineWidth = 1; ctx.stroke();
+        }
+        for (const l of lanes) {
+          const q = (t * 0.001 * l.sp + l.ph) % 1, z = 1.8 * Math.pow(36, q);
+          const [sx, sy] = P(l.x, 0, z);
+          glow(l.c, sx, sy, 2 + f / z / 30, 0.8 * (1 - haze(z)));
+        }
+
+        ctx.beginPath(); curve();
+        ctx.strokeStyle = 'rgba(120,160,230,0.1)'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = 'rgba(200,215,240,0.3)'; ctx.lineWidth = 1; ctx.stroke();
+
+        for (const b of blocks) drawBlock(b, t);
+
+
+        for (const m of motes) {
+          const x = (m.x * W - mx * 30 * m.d + Math.sin(t * 0.00012 + m.ph) * 20 * m.d + W) % W;
+          const y = m.y * H + Math.cos(t * 0.0001 + m.ph) * 14 * m.d;
+          glow(m.c, x, y, m.r * 2.2, m.a);
+        }
+      };
+
+      resize();
+      addEventListener('resize', () => { resize(); if (still) draw(0); });
+      if (still) { draw(0); return; }
+      addEventListener('pointermove', (e) => { tmx = e.clientX / innerWidth * 2 - 1; });
+      let last = 0;
+      const loop = (t) => { if (!document.hidden && t - last > 30) { draw(t); last = t; } requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    })();
 
     const items = document.querySelectorAll('.ticker-item');
     let current = 0;
