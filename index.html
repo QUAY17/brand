@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -240,14 +240,27 @@
     }
 
     .logo {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(3rem, 9vw, 5.5rem);
-      font-weight: 400;
-      color: var(--orange);
-      letter-spacing: 0.08em;
-      line-height: 1.15;
-      padding-bottom: 0.15em;
-      margin-bottom: 1.5rem;
+      width: clamp(96px, 20vw, 148px);
+      margin: 0 auto 2rem;
+    }
+
+    .logo svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Status LED: slow pulse, the "powered and active" signal */
+    .logo .led-bloom {
+      animation: ledPulse 4s ease-in-out infinite;
+    }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo .led-bloom { animation: none; }
     }
 
     .tagline {
@@ -429,12 +442,12 @@
       }
 
       .logo {
-        font-size: 3.5rem;
+        width: 88px;
       }
     }
 
     @media (max-height: 650px) {
-      .logo { font-size: clamp(3rem, 10vw, 5rem); margin-bottom: 0.5rem; }
+      .logo { width: clamp(80px, 16vh, 120px); margin-bottom: 1rem; }
       .tagline { margin-bottom: 1.5rem; }
       .divider { margin: 0 auto 1.25rem; }
       .ticker-wrapper { margin-bottom: 1.5rem; height: 3rem; }
@@ -456,7 +469,40 @@
 
   <main class="container">
 
-    <div class="logo">Quay</div>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Quay Concepts">
+        <defs>
+          <linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="50" y2="58">
+            <stop offset="0%" stop-color="#E07020"/><stop offset="100%" stop-color="#E4BD54"/>
+          </linearGradient>
+          <radialGradient id="led" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF6D6"/><stop offset="40%" stop-color="#F2D27A"/><stop offset="100%" stop-color="#E4BD54"/>
+          </radialGradient>
+          <mask id="notch"><rect width="64" height="64" fill="white"/><rect x="25.5" y="42" width="13" height="22" fill="black"/></mask>
+          <filter id="tight" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.6"/></filter>
+          <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.8"/></filter>
+        </defs>
+        <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="2.4" opacity="0.22" filter="url(#bloom)"/>
+        <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="2" opacity="0.6" filter="url(#tight)"/>
+        <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#E4BD54" stroke-width="1.2"/>
+        <rect x="3" y="3" width="58" height="58" rx="3" fill="none" stroke="#FFF0C2" stroke-width="0.35"/>
+        <circle class="led-bloom" cx="11.5" cy="11.5" r="3.6" fill="#E4BD54" opacity="0.3" filter="url(#bloom)"/>
+        <circle cx="11.5" cy="11.5" r="2.4" fill="#E4BD54" opacity="0.7" filter="url(#tight)"/>
+        <circle cx="11.5" cy="11.5" r="1.8" fill="url(#led)"/>
+        <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt" filter="url(#bloom)" opacity="0.18">
+          <circle cx="32" cy="29" r="18" mask="url(#notch)"/>
+          <line x1="32" y1="29" x2="32" y2="55"/>
+        </g>
+        <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt" filter="url(#tight)" opacity="0.55">
+          <circle cx="32" cy="29" r="18" mask="url(#notch)"/>
+          <line x1="32" y1="29" x2="32" y2="55"/>
+        </g>
+        <g fill="none" stroke="url(#qg)" stroke-width="5" stroke-linecap="butt">
+          <circle cx="32" cy="29" r="18" mask="url(#notch)"/>
+          <line x1="32" y1="29" x2="32" y2="55"/>
+        </g>
+      </svg>
+    </div>
 
     <div class="tagline">Designing Intelligence &nbsp; &nbsp; Developing the Future</div>
 
