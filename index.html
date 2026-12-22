@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0B">
   <title>Quay Compute | Designing Intelligence, Developing the Future</title>
-  <meta name="description" content="ML/AI Engineer | ICML 2026 Co-Author | Federal AI Infrastructure | Research to Production">
+  <meta name="description" content="Lead AI/ML Engineer | ICML 2026 Co-Author | Federal AI for the Air Force, Army, DHS and HHS | Research to Production">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,7 +303,7 @@
 
       /* sized to the screen so the longest highlight stays on one line */
       .ticker-stat {
-        font-size: min(1.35rem, 4.4vw);
+        font-size: min(1.35rem, 4vw);
       }
 
       .links {
@@ -414,20 +414,32 @@
 
     <div class="ticker-wrapper">
       <div class="ticker-item active">
-        <span class="ticker-context">Published</span>
-        <span class="ticker-stat">ICML 2026 Contributor</span>
+        <span class="ticker-context">Led</span>
+        <span class="ticker-stat">Air Force AI agent testing</span>
       </div>
       <div class="ticker-item">
-        <span class="ticker-context">Saved</span>
-        <span class="ticker-stat">$12M in software costs</span>
+        <span class="ticker-context">Sealed</span>
+        <span class="ticker-stat">108 AI agent test runs</span>
       </div>
       <div class="ticker-item">
-        <span class="ticker-context">Patented</span>
-        <span class="ticker-stat">JENNY Smart Architecture</span>
+        <span class="ticker-context">Pinpointed</span>
+        <span class="ticker-stat">$12M in software savings</span>
       </div>
       <div class="ticker-item">
         <span class="ticker-context">Cut</span>
-        <span class="ticker-stat">88% LLM token waste</span>
+        <span class="ticker-stat">88% of LLM token cost</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-context">Won</span>
+        <span class="ticker-stat">2026 FORUM Innovation Award</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-context">Co-authored</span>
+        <span class="ticker-stat">ICML 2026 LLM submission</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-context">Red-teamed</span>
+        <span class="ticker-stat">federal AI systems</span>
       </div>
       <div class="ticker-item">
         <span class="ticker-context">Cleared</span>
@@ -435,23 +447,7 @@
       </div>
       <div class="ticker-item">
         <span class="ticker-context">Shipped</span>
-        <span class="ticker-stat">9 years of software</span>
-      </div>
-      <div class="ticker-item">
-        <span class="ticker-context">Built</span>
-        <span class="ticker-stat">AI agents</span>
-      </div>
-      <div class="ticker-item">
-        <span class="ticker-context">Architected</span>
-        <span class="ticker-stat">governance systems</span>
-      </div>
-      <div class="ticker-item">
-        <span class="ticker-context">Deployed</span>
-        <span class="ticker-stat">cloud-native infrastructure</span>
-      </div>
-      <div class="ticker-item">
-        <span class="ticker-context">Awarded</span>
-        <span class="ticker-stat">2026 FORUM Innovator</span>
+        <span class="ticker-stat">software for 10+ years</span>
       </div>
     </div>
 
@@ -650,20 +646,29 @@
         ctx.globalAlpha = a * alphaK; ctx.drawImage(sprite[c], x - r, y - r, r * 2, r * 2); ctx.globalAlpha = alphaK;
       };
 
-      let W, H, cx, hy, f, bend, camX = 0, mx = 0, tmx = 0;
+      // f: horizontal focal length; fy: vertical. On an upright screen they split,
+      // so the side towers come into frame and still rise to the top edge.
+      let W, H, cx, hy, f, fy, bend, camX = 0, mx = 0, tmx = 0;
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = innerWidth; H = innerHeight;
         cv.width = W * dpr; cv.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cx = W / 2; hy = H * (W < 700 ? 0.66 : 0.62);
-        f = Math.max(W * 0.55, H * 0.8);
+        cx = W / 2;
+        if (H > W) {
+          hy = H * 0.74;
+          f = W * 1.0;
+          fy = H * 1.8;
+        } else {
+          hy = H * (W < 700 ? 0.66 : 0.62);
+          f = fy = Math.max(W * 0.55, H * 0.8);
+        }
         bend = (H * 0.05) / Math.pow(W / 2, 2);
       };
       const horizon = (sx) => hy + bend * (sx - cx) * (sx - cx);
       const P = (x, y, z) => {
         const sx = cx + ((x - camX) * f) / z;
-        return [sx, horizon(sx) + ((CAM - y) * f) / z];
+        return [sx, horizon(sx) + ((CAM - y) * fy) / z];
       };
       const haze = (z) => Math.min(1, Math.max(0, (z - 4) / 50));
       const shade = (base, z, k = 1) => {
