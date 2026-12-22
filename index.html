@@ -241,7 +241,20 @@
 
     .logo {
       width: clamp(96px, 20vw, 148px);
-      margin: 0 auto 2rem;
+      margin: 0 auto 1.75rem;
+    }
+
+    .name {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.75rem);
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 0.34em;
+      /* offset the trailing letter-space so the word sits optically centered */
+      padding-left: 0.34em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
     }
 
     .logo svg {
@@ -436,6 +449,12 @@
     }
 
     @media (max-width: 380px) {
+      .name {
+        font-size: 1rem;
+        letter-spacing: 0.22em;
+        padding-left: 0.22em;
+      }
+
       .tagline {
         font-size: 0.45rem;
         letter-spacing: 0.1em;
@@ -448,6 +467,7 @@
 
     @media (max-height: 650px) {
       .logo { width: clamp(80px, 16vh, 120px); margin-bottom: 1rem; }
+      .name { margin-bottom: 0.75rem; }
       .tagline { margin-bottom: 1.5rem; }
       .divider { margin: 0 auto 1.25rem; }
       .ticker-wrapper { margin-bottom: 1.5rem; height: 3rem; }
@@ -499,6 +519,8 @@
         </g>
       </svg>
     </div>
+
+    <h1 class="name">Quay Concepts</h1>
 
     <div class="tagline">Designing Intelligence &nbsp; &nbsp; Developing the Future</div>
 

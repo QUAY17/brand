@@ -19,6 +19,9 @@ linkedin/quay-profile.png
 # PNG/ICO rasterized by brand-assets/build-assets.py
 brand-assets/exports/
 
+# Working source for the branding mock canvas (published as a Claude artifact)
+brand-assets/mocks/
+
 # Python
 __pycache__/
 *.pyc
