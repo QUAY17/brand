@@ -593,8 +593,13 @@
           });
         }
       }
+      // on a phone held upright the right side's towers start further down the
+      // avenue, so its nearest tower stands back instead of filling the right
+      // edge; the setback eases to nothing on a wide desktop
+      const upright = Math.min(1, Math.max(0, (innerHeight / innerWidth - 0.7) / 1.2));
+      const START = { '-1': 4.4, '1': 4.4 + 3.5 * upright };
       for (const side of [-1, 1]) {
-        let z = 4.4;
+        let z = START[side];
         while (z < 60) {
           const d = 1 + rnd() * 1.5;
           for (let row = 1; row < 4; row++) {
@@ -691,13 +696,18 @@
       // 1.25), hairlines narrower than a device pixel smear across two pixels
       // into a grey haze. There, lines and dots snap to whole device pixels and
       // a sub-pixel hairline draws as one crisp pixel at matching strength.
-      // Phones and retina screens (2x and up) draw exactly as before.
-      let dpr = 1, crisp = false;
+      // On phones (3x screens) the canvas draws at the full 3x when the screen is
+      // small enough to afford it; scaled up from 2x, each one-pixel dot of the
+      // particle wave blurred into its dark neighbors and lost its color. Dots
+      // land on whole pixels wherever the canvas matches the screen 1:1.
+      let dpr = 1, crisp = false, snapDots = false;
       const resize = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        crisp = (window.devicePixelRatio || 1) < 2;
         const box = cv.getBoundingClientRect();
         W = box.width || innerWidth; H = box.height || innerHeight;
+        const raw = window.devicePixelRatio || 1;
+        dpr = Math.min(raw, W * H * raw * raw <= 3.8e6 ? 3 : 2);
+        crisp = raw < 2;
+        snapDots = crisp || dpr === raw;
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
         ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
         cx = W / 2;
@@ -923,7 +933,7 @@
             const hue = crest * 1.3 + d.x * 0.04 + d.z * 0.025 + y * 0.05 + tw * 0.25;   // shifts with the crest, like a film
             ctx.fillStyle = IRI[Math.floor((hue - Math.floor(hue)) * 64)];
             ctx.globalAlpha = a;
-            if (crisp) {                         // a dot is a whole number of device pixels, on the pixel grid
+            if (snapDots) {                      // a dot is a whole number of device pixels, on the pixel grid
               const q = Math.max(1, Math.round(sz * dpr)) / dpr;
               ctx.fillRect(px1(sx - q / 2), px1(sy - q / 2), q, q);
             } else ctx.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
