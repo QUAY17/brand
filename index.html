@@ -450,12 +450,16 @@
 
     <div class="ticker-wrapper">
       <div class="ticker-item active">
-        <span class="ticker-context">Led</span>
-        <span class="ticker-stat">Air Force AI agent testing</span>
+        <span class="ticker-context">Built</span>
+        <span class="ticker-stat">Air Force AI agent evaluator</span>
       </div>
       <div class="ticker-item">
-        <span class="ticker-context">Sealed</span>
-        <span class="ticker-stat">108 AI agent test runs</span>
+        <span class="ticker-context">Verified</span>
+        <span class="ticker-stat">AI agent guardrails held 100%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-context">Led</span>
+        <span class="ticker-stat">Army data-quality engine</span>
       </div>
       <div class="ticker-item">
         <span class="ticker-context">Pinpointed</span>
@@ -633,6 +637,25 @@
           z += d + 0.6 + rnd() * 1.1;
         }
       }
+      // On a phone held upright, a broad setback supertall stands behind the
+      // left side's towers and fills its empty upper sky, placed in the first
+      // gap that clears its neighbors. It carries a signal mast.
+      if (upright > 0.5) {
+        const w = 2.3, d = 2, free = (x, z) => !blocks.some((o) =>
+          Math.abs(o.x - x) < (o.w + w) / 2 + 0.2 && Math.abs(o.z - z) < (o.d + d) / 2 + 0.2);
+        spot: for (let z = 21; z <= 34; z += 0.5) {
+          for (const x of [-7.5, -8, -8.5, -9, -9.5]) {
+            if (!free(x, z)) continue;
+            const h = Math.min(18, 0.7 * z), segs = build('setback', w, d, h);
+            blocks.push({ x, z, w, d, segs, h, kind: 'setback', skin: 'glass', edge: CYAN, lit: true, ph: 0.3, sp: 0.04,
+                          crown: true, delay: 900, seed: 7331 });
+            break spot;
+          }
+        }
+      }
+      // one more signal mast on the right: its tallest near tower without one
+      const masts = blocks.filter((b) => b.x > 0 && b.x < 8 && b.z < 20 && b.kind !== 'podium' && !b.crown);
+      if (masts.length) masts.reduce((a, b) => (b.h > a.h ? b : a)).crown = true;
       blocks.sort((a, b) => b.z - a.z);
       // particle wave on the facades: points snapped to each tower's floor and
       // mullion lattice, like LED panels. A travelling wave decides which light,
@@ -682,6 +705,7 @@
         sprite[c] = g;
       }
       let alphaK = 1;                           // per-tower transparency
+      const roofs = [];                         // right side high rooflines, stroked last
       const glow = (c, x, y, r, a) => {
         if (a <= 0.01) return;
         ctx.globalAlpha = a * alphaK; ctx.drawImage(sprite[c], x - r, y - r, r * 2, r * 2); ctx.globalAlpha = alphaK;
@@ -843,9 +867,14 @@
         // the roofline catches the light; a glow at its nearest corner
         const ring = topRing.V.map(([x, z]) => P(x, topRing.y1, z));
         if (b.kind !== 'podium') {
-        ctx.beginPath(); ctx.moveTo(...ring[0]);
-        for (let i = 1; i < ring.length; i++) ctx.lineTo(...ring[i]);
-        ctx.closePath(); ctx.strokeStyle = `rgba(${b.edge},${0.5 * fade})`; ctx.lineWidth = lw(Math.max(0.6, px / 220)); ctx.stroke();
+          // the right side's high rooflines wait for a last pass, so they read on
+          // top of the glass in front; distant ones stay behind it
+          if (b.x > 0 && b.z < 22 && Math.min(...ring.map((q) => q[1])) < H * 0.4) roofs.push({ ring, style: `rgba(${b.edge},${0.7 * fade})`, w: lw(Math.max(0.6, px / 220)) });
+          else {
+            ctx.beginPath(); ctx.moveTo(...ring[0]);
+            for (let i = 1; i < ring.length; i++) ctx.lineTo(...ring[i]);
+            ctx.closePath(); ctx.strokeStyle = `rgba(${b.edge},${0.5 * fade})`; ctx.lineWidth = lw(Math.max(0.6, px / 220)); ctx.stroke();
+          }
         }
         let best = ring[0];
         for (const q of ring) if (Math.abs(q[0] - cx) < Math.abs(best[0] - cx)) best = q;
@@ -942,6 +971,12 @@
         };
         for (const b of blocks) { drawDots(b.z + b.d / 2); drawBlock(b, t); }   // a tower's own dots land on its glass
         drawDots(-Infinity);
+        for (const r of roofs) {
+          ctx.beginPath(); ctx.moveTo(...r.ring[0]);
+          for (let i = 1; i < r.ring.length; i++) ctx.lineTo(...r.ring[i]);
+          ctx.closePath(); ctx.strokeStyle = r.style; ctx.lineWidth = r.w; ctx.stroke();
+        }
+        roofs.length = 0;
       };
 
       resize();
